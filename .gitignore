@@ -1,0 +1,7 @@
+# Jira CLI config — contains credentials, do not commit
+.jira/.config.yml
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+*.pyo

@@ -1,0 +1,23 @@
+{
+  "skill_name": "confluence-knowledge-search",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "find me the Fowler ACL Checklist in Confluence",
+      "expected_output": "Skill should ask 0-1 clarifying questions (topic already given), search Confluence for 'Fowler ACL Checklist', present top results with freshness ratings, read the matched page and deliver a 3-5 paragraph overview, and include a fact-check warning section.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm new to the GB Claims team, where can I find onboarding info for squad members?",
+      "expected_output": "Skill should ask about squad name and resource type, then search Confluence for relevant onboarding pages, return a ranked list with freshness scores, deep-dive on the best match, and warn if the page is aging or stale.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "what is the SLO for the Fowler squad",
+      "expected_output": "Skill should clarify if needed, search Confluence for 'Fowler SLO' or 'Fowler General SLI SLO SLA', return results, read the best-matching page, summarize the SLO targets, and cross-check for contradicting info, emitting a warning if the page is stale.",
+      "files": []
+    }
+  ]
+}

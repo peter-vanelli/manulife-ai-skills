@@ -1,0 +1,23 @@
+{
+  "skill_name": "sprint-capacity-forecaster",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Project: GBSLF\nSprints: Fowler 2026 Q1 Sprint 1.1; Fowler 2026 Q1 Sprint 1.2; Fowler 2026 Q1 Sprint 1.3\nForecasted sprints: 3",
+      "expected_output": "A sprint capacity analysis report for the GBSLF project with a historical performance table showing committed SP, completed SP, and predictability % for all 3 sprints, plus an average row. A thin-history caveat warning must appear since fewer than 4 sprints were provided. A forecast table for 3 future sprints with a confidence range is shown. Actionable recommendations are listed, including at least one around estimation or commitment sizing.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Hey, we only finished 2 sprints so far this quarter but I want to plan ahead. Can you forecast capacity for the next 5 sprints for project ADMIN?\nSprints: Admin 2026 Q1 Sprint 1; Admin 2026 Q1 Sprint 2\nForecasted sprints: 5",
+      "expected_output": "A sprint capacity report for ADMIN with only 2 historical sprints. A prominent thin-history caveat must appear warning about wide confidence intervals. The skill must NOT refuse — it should proceed, show the historical table for 2 sprints, produce a 5-sprint forecast table with confidence range, and list recommendations. The caveat note specifically mentions that at least 4 sprints are recommended for a stronger forecast.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Can you analyze our sprint performance over the last 6 sprints and tell us what to expect for our next 4? Our delivery has been all over the place.\n\nProject: GBSLF\nSprints: Fowler 2025 Q3 Sprint 3.1; Fowler 2025 Q3 Sprint 3.2; Fowler 2025 Q3 Sprint 3.3; Fowler 2025 Q4 Sprint 4.1; Fowler 2025 Q4 Sprint 4.2; Fowler 2025 Q4 Sprint 4.3\nForecasted sprints: 4",
+      "expected_output": "A sprint capacity report for GBSLF with all 6 historical sprints in the table. No thin-history caveat should appear. A 4-sprint forecast table is shown. Recommendations must address velocity variance and/or declining trend given the described inconsistency. The report uses weighted moving average for forecasting and shows a confidence range.",
+      "files": []
+    }
+  ]
+}

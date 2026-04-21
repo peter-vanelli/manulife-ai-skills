@@ -1,0 +1,16 @@
+installation: cloud
+authentication_type: basic
+server: https://manulife-cdn.atlassian.net
+login: your-email@mfcgd.com
+
+# Setup instructions:
+# 1. Copy this file to .jira/.config.yml
+# 2. Replace login with your Atlassian email
+# 3. Set your Jira API token as an environment variable (run once in PowerShell):
+#
+#    [System.Environment]::SetEnvironmentVariable("JIRA_API_TOKEN", "<your-token>", "User")
+#
+#    Generate a token at: https://id.atlassian.com/manage-profile/security/api-tokens
+# 4. Set the config file path (run once in PowerShell):
+#
+#    [System.Environment]::SetEnvironmentVariable("JIRA_CONFIG_FILE", "$PWD\.jira\.config.yml", "User")

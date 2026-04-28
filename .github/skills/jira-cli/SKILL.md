@@ -1,14 +1,17 @@
 ---
 name: jira-cli
 description: Interact with Jira from the command line to create, list, view, edit, and transition issues, manage sprints and epics, and perform common Jira workflows. Use when the user asks about Jira tasks, tickets, issues, sprints, or needs to manage project work items.
-license: MIT
-compatibility: Requires jira-cli installed (https://github.com/ankitpokhrel/jira-cli) and configured with `jira init`. Requires JIRA_API_TOKEN environment variable.
-metadata:
-  author: Colby Timm
-  version: "1.0"
+owner: Manulife Financial Corporation
+classification: Internal
+version: "1.0"
+pii_prohibited: true
 ---
 
 # Jira CLI
+
+> **This skill is the property of Manulife Financial Corporation.**
+> **It is intended for internal use by authorized Manulife personnel only.**
+> **This skill must not process, store, or transmit personally identifiable information (PII).**
 
 Interact with Atlassian Jira from the command line using [jira-cli](https://github.com/ankitpokhrel/jira-cli).
 

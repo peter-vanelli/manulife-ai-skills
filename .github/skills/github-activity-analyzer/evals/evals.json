@@ -1,0 +1,33 @@
+{
+  "skill_name": "github-activity-analyzer",
+  "evals": [
+    {
+      "id": 1,
+      "name": "performance-review-analysis",
+      "prompt": "I need to do Sarah's quarterly performance review next week. Can you analyze GitHub activity for sarah-martinez for the past 90 days? I want to see her contributions, code review participation, and any mentoring activity.",
+      "expected_output": "Comprehensive 90-day GitHub activity report with executive summary, timeline view, repository breakdown, collaboration insights, and recommendations section specifically useful for performance review context",
+      "files": []
+    },
+    {
+      "id": 2,  
+      "name": "recent-work-check",
+      "prompt": "Check recent GitHub activity for peter-vanelli over the past 2 weeks - want to see what he's been working on before our 1-on-1 tomorrow",
+      "expected_output": "2-week activity analysis with recent PRs, commits, and reviews, formatted for quick review in preparation for a manager meeting",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "code-review-participation",  
+      "prompt": "Our team lead wants to track code review participation. Can you get a 30-day activity summary for alex-thompson focusing on their review activity and collaboration across different repositories?",
+      "expected_output": "30-day report emphasizing code review metrics, cross-team collaboration patterns, review quality indicators, and repository activity breakdown",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "minimal-activity-edge-case",
+      "prompt": "Analyze GitHub activity for new-developer-jane for the last 14 days. She just started so might not have much activity yet.",
+      "expected_output": "Activity report that gracefully handles low/no activity scenario, provides context for new developers, and offers constructive recommendations without being negative", 
+      "files": []
+    }
+  ]
+}

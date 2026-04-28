@@ -1,0 +1,267 @@
+{
+  "activity_data": {
+    "username": "Rutvikp",
+    "period_days": 14,
+    "since_date": "2026-04-14T16:04:29.070488",
+    "pull_requests": [
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "number": 166,
+        "title": "Changes to handle collection swap",
+        "state": "closed",
+        "created_at": "2026-04-24T13:05:44Z",
+        "updated_at": "2026-04-24T18:12:57Z",
+        "merged_at": "2026-04-24T18:12:54Z",
+        "additions": 266,
+        "deletions": 110,
+        "changed_files": 9,
+        "review_comments": 9,
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/166"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-migration-control",
+        "number": 953,
+        "title": "Update uat",
+        "state": "closed",
+        "created_at": "2026-04-20T19:12:37Z",
+        "updated_at": "2026-04-20T20:35:21Z",
+        "merged_at": "2026-04-20T20:35:19Z",
+        "additions": 75,
+        "deletions": 64,
+        "changed_files": 1,
+        "review_comments": 8,
+        "html_url": "https://github.com/manulife-ca/gb-claims-migration-control/pull/953"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "number": 165,
+        "title": "Error recognition",
+        "state": "closed",
+        "created_at": "2026-04-20T17:41:53Z",
+        "updated_at": "2026-04-22T17:20:47Z",
+        "merged_at": "2026-04-22T17:20:45Z",
+        "additions": 197,
+        "deletions": 440,
+        "changed_files": 8,
+        "review_comments": 14,
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/165"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "number": 164,
+        "title": "Update provider-registry.service.comprehensive.test.ts",
+        "state": "closed",
+        "created_at": "2026-04-20T16:02:56Z",
+        "updated_at": "2026-04-20T16:04:54Z",
+        "merged_at": "2026-04-20T16:04:09Z",
+        "additions": 1,
+        "deletions": 1,
+        "changed_files": 1,
+        "review_comments": 1,
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/164"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "number": 163,
+        "title": "Error handling",
+        "state": "closed",
+        "created_at": "2026-04-20T15:18:00Z",
+        "updated_at": "2026-04-20T15:55:47Z",
+        "merged_at": "2026-04-20T15:55:44Z",
+        "additions": 80,
+        "deletions": 39,
+        "changed_files": 6,
+        "review_comments": 5,
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/163"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "number": 162,
+        "title": "removing internal error",
+        "state": "closed",
+        "created_at": "2026-04-20T14:38:31Z",
+        "updated_at": "2026-04-20T14:42:09Z",
+        "merged_at": "2026-04-20T14:40:55Z",
+        "additions": 25,
+        "deletions": 15,
+        "changed_files": 3,
+        "review_comments": 2,
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/162"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-migration-control",
+        "number": 952,
+        "title": "Updatingmcconnectionvals",
+        "state": "closed",
+        "created_at": "2026-04-15T18:27:35Z",
+        "updated_at": "2026-04-15T18:59:32Z",
+        "merged_at": "2026-04-15T18:59:29Z",
+        "additions": 15,
+        "deletions": 14,
+        "changed_files": 5,
+        "review_comments": 2,
+        "html_url": "https://github.com/manulife-ca/gb-claims-migration-control/pull/952"
+      },
+      {
+        "repository": "manulife-ca/gbclaims-k8s-keyvault",
+        "number": 552,
+        "title": "Add Azure Key Vault secrets for SQL connection",
+        "state": "closed",
+        "created_at": "2026-04-15T18:06:43Z",
+        "updated_at": "2026-04-15T18:11:03Z",
+        "merged_at": "2026-04-15T18:08:26Z",
+        "additions": 52,
+        "deletions": 0,
+        "changed_files": 4,
+        "review_comments": 5,
+        "html_url": "https://github.com/manulife-ca/gbclaims-k8s-keyvault/pull/552"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-migration-control",
+        "number": 951,
+        "title": "Update deployment.yml",
+        "state": "closed",
+        "created_at": "2026-04-14T17:53:32Z",
+        "updated_at": "2026-04-14T17:55:58Z",
+        "merged_at": "2026-04-14T17:55:27Z",
+        "additions": 2,
+        "deletions": 1,
+        "changed_files": 1,
+        "review_comments": 3,
+        "html_url": "https://github.com/manulife-ca/gb-claims-migration-control/pull/951"
+      }
+    ],
+    "commits": [],
+    "issues": [],
+    "reviews": [
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "pr_number": 170,
+        "pr_title": "Add New Relic mock",
+        "state": "APPROVED",
+        "submitted_at": "2026-04-27T20:01:56Z",
+        "body": "",
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/170#pullrequestreview-4183827698"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "pr_number": 169,
+        "pr_title": "Update search.resolver.test.ts",
+        "state": "APPROVED",
+        "submitted_at": "2026-04-27T19:45:25Z",
+        "body": "",
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/169#pullrequestreview-4183730311"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "pr_number": 168,
+        "pr_title": "Update search.resolver.ts",
+        "state": "APPROVED",
+        "submitted_at": "2026-04-27T19:31:56Z",
+        "body": "",
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/168#pullrequestreview-4183648374"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "pr_number": 167,
+        "pr_title": "Add custom reporting for New Relic",
+        "state": "APPROVED",
+        "submitted_at": "2026-04-27T19:11:09Z",
+        "body": "",
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/167#pullrequestreview-4183528896"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "pr_number": 166,
+        "pr_title": "Changes to handle collection swap",
+        "state": "COMMENTED",
+        "submitted_at": "2026-04-24T17:21:48Z",
+        "body": "",
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/166#pullrequestreview-4172280469"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "pr_number": 166,
+        "pr_title": "Changes to handle collection swap",
+        "state": "COMMENTED",
+        "submitted_at": "2026-04-24T17:26:16Z",
+        "body": "",
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/166#pullrequestreview-4172304221"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-migration-control",
+        "pr_number": 953,
+        "pr_title": "Update uat",
+        "state": "COMMENTED",
+        "submitted_at": "2026-04-20T19:30:47Z",
+        "body": "",
+        "html_url": "https://github.com/manulife-ca/gb-claims-migration-control/pull/953#pullrequestreview-4142870268"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-migration-control",
+        "pr_number": 953,
+        "pr_title": "Update uat",
+        "state": "COMMENTED",
+        "submitted_at": "2026-04-20T19:30:56Z",
+        "body": "",
+        "html_url": "https://github.com/manulife-ca/gb-claims-migration-control/pull/953#pullrequestreview-4142871169"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "pr_number": 165,
+        "pr_title": "Error recognition",
+        "state": "COMMENTED",
+        "submitted_at": "2026-04-21T14:36:49Z",
+        "body": "",
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/165#pullrequestreview-4148530046"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "pr_number": 163,
+        "pr_title": "Error handling",
+        "state": "COMMENTED",
+        "submitted_at": "2026-04-20T15:39:07Z",
+        "body": "",
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/163#pullrequestreview-4141386186"
+      }
+    ],
+    "repositories": [
+      "manulife-ca/gbclaims-k8s-keyvault",
+      "manulife-ca/gb-claims-migration-control",
+      "manulife-ca/gb-claims-provider-graph-api",
+      "manulife-ca/gbclaims-k8s-infrastructure-non-prod"
+    ],
+    "organizations": [
+      "manulife-ca",
+      "manulife-innersource"
+    ]
+  },
+  "analysis": {
+    "period_summary": {
+      "username": "Rutvikp",
+      "period_days": 14,
+      "total_prs": 9,
+      "total_commits": 0,
+      "total_reviews": 10,
+      "total_issues": 0,
+      "active_repositories": 4,
+      "collaboration_repositories": 3
+    },
+    "activity_frequency": {
+      "prs_per_week": 4.5,
+      "commits_per_week": 0.0,
+      "reviews_per_week": 5.0
+    },
+    "impact_metrics": {
+      "total_lines_added": 713,
+      "total_lines_deleted": 684,
+      "total_files_changed": 38,
+      "average_pr_size": 79.2
+    },
+    "collaboration_insights": {
+      "substantial_reviews": 0,
+      "mentoring_reviews": 0,
+      "review_engagement_rate": 0.0
+    }
+  }
+}

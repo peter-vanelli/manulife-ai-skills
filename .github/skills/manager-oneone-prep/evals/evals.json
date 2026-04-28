@@ -1,0 +1,105 @@
+{
+  "skill_name": "manager-oneone-prep",
+  "evals": [
+    {
+      "id": 1,
+      "name": "active-sprint-preparation",
+      "prompt": "Prep 1-on-1 based on recent work in SPRINT-45. This sprint focused on authentication improvements for our GB Claims platform. I need to prepare for my bi-weekly check-in with one of my developers who has been working on OAuth integration and security enhancements.",
+      "expected_output": "Structured 1-on-1 agenda with sections for recent wins, current progress, blockers, technical development, discussion questions, and career development topics based on sprint activity",
+      "assertions": [
+        {
+          "description": "Contains structured agenda with all required sections",
+          "check": "Output includes sections: Recent Wins, Current Focus, Blockers, Technical Development, Discussion Questions, Career Development Topics"
+        },
+        {
+          "description": "Uses only project/sprint identifiers (PII-compliant)",
+          "check": "No personal names, usernames, or personally identifying information appears in the output"
+        },
+        {
+          "description": "Includes specific discussion questions relevant to sprint work",
+          "check": "Contains at least 3 relevant discussion questions related to authentication/security work"
+        },
+        {
+          "description": "Provides career development suggestions based on technical work",
+          "check": "Includes career development topics related to security, authentication, or technical growth"
+        },
+        {
+          "description": "Follows security guidelines for API integration",
+          "check": "Any code examples use environment variables for credentials and input validation"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "project-based-preparation",
+      "prompt": "Create 1-on-1 agenda for the team member assigned to PROJECT-CLAIMS-234. They've been working on claims processing optimization and I want to prepare for our weekly one-on-one. The project involves database performance improvements and API response time optimization for our claims system.",
+      "expected_output": "Comprehensive 1-on-1 agenda focused on claims processing work with performance optimization discussion points",
+      "assertions": [
+        {
+          "description": "Focuses on project-specific work and challenges",
+          "check": "Agenda content relates to claims processing, database optimization, and performance improvements"
+        },
+        {
+          "description": "Includes relevant technical discussion topics",
+          "check": "Contains questions about database performance, API optimization, or related technical challenges"
+        },
+        {
+          "description": "Maintains PII compliance throughout",
+          "check": "Uses only project identifiers (PROJECT-CLAIMS-234) without personal information"
+        },
+        {
+          "description": "Suggests appropriate career development opportunities",
+          "check": "Career development section includes growth opportunities related to performance optimization or database expertise"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "recent-sprint-activity",
+      "prompt": "I need to prep for a 1-on-1 with my senior engineer who has been very active in SPRINT-67. They completed several major features including fraud detection integration, worked on microservices architecture, and helped with code reviews. Can you help me prepare talking points for our meeting tomorrow?",
+      "expected_output": "Detailed agenda highlighting senior engineer contributions with appropriate recognition and growth discussion",
+      "assertions": [
+        {
+          "description": "Acknowledges senior-level contributions appropriately",
+          "check": "Recent wins section highlights major feature completion, architecture work, and mentoring/code review activities"
+        },
+        {
+          "description": "Includes senior-level career development topics",
+          "check": "Career development section suggests leadership opportunities, architecture decisions, or technical mentoring roles"
+        },
+        {
+          "description": "Provides thoughtful discussion questions for experienced developers",
+          "check": "Discussion questions are appropriate for senior engineers (architecture, team processes, technical challenges)"
+        },
+        {
+          "description": "Recognizes cross-team collaboration and mentoring",
+          "check": "Agenda acknowledges code review participation and potential mentoring activities"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "minimal-activity-sprint",
+      "prompt": "Prep 1-on-1 based on recent work in SPRINT-22. This was a shorter sprint due to holidays, and my team member only had one small bug fix assigned. I still want to have a meaningful check-in and discuss their development goals.",
+      "expected_output": "Balanced agenda that acknowledges limited recent work while focusing on broader development and career topics",
+      "assertions": [
+        {
+          "description": "Handles low-activity periods gracefully",
+          "check": "Acknowledges limited sprint activity without making it seem negative"
+        },
+        {
+          "description": "Shifts focus to development and career growth",
+          "check": "Emphasizes career development topics, learning opportunities, and future project planning"
+        },
+        {
+          "description": "Includes appropriate discussion questions for quiet periods",
+          "check": "Questions focus on learning, interests, process improvements, or upcoming work rather than just recent activity"
+        },
+        {
+          "description": "Suggests forward-looking development opportunities",
+          "check": "Career development section includes learning opportunities, skill building, or preparation for future projects"
+        }
+      ]
+    }
+  ]
+}

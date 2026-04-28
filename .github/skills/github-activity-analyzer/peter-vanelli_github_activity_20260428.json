@@ -1,0 +1,127 @@
+{
+  "activity_data": {
+    "username": "peter-vanelli",
+    "period_days": 14,
+    "since_date": "2026-04-14T15:56:50.853865",
+    "pull_requests": [
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "number": 161,
+        "title": "update axios to stable version",
+        "state": "closed",
+        "created_at": "2026-04-14T18:02:42Z",
+        "updated_at": "2026-04-14T18:05:51Z",
+        "merged_at": "2026-04-14T18:05:13Z",
+        "additions": 1,
+        "deletions": 1,
+        "changed_files": 1,
+        "review_comments": 2,
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/161"
+      }
+    ],
+    "commits": [],
+    "issues": [],
+    "reviews": [
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "pr_number": 166,
+        "pr_title": "Changes to handle collection swap",
+        "state": "APPROVED",
+        "submitted_at": "2026-04-24T17:53:00Z",
+        "body": "APPROVED",
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/166#pullrequestreview-4172439843"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-migration-c2-ods",
+        "pr_number": 626,
+        "pr_title": "Update job format and dev env",
+        "state": "APPROVED",
+        "submitted_at": "2026-04-22T18:41:18Z",
+        "body": "APPROVED",
+        "html_url": "https://github.com/manulife-ca/gb-claims-migration-c2-ods/pull/626#pullrequestreview-4157133658"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "pr_number": 165,
+        "pr_title": "Error recognition",
+        "state": "APPROVED",
+        "submitted_at": "2026-04-21T14:55:34Z",
+        "body": "approved",
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/165#pullrequestreview-4148674105"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-provider-graph-api",
+        "pr_number": 163,
+        "pr_title": "Error handling",
+        "state": "APPROVED",
+        "submitted_at": "2026-04-20T15:55:13Z",
+        "body": "APPROVED\n",
+        "html_url": "https://github.com/manulife-ca/gb-claims-provider-graph-api/pull/163#pullrequestreview-4141501009"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-migration-control",
+        "pr_number": 952,
+        "pr_title": "Updatingmcconnectionvals",
+        "state": "COMMENTED",
+        "submitted_at": "2026-04-15T18:30:49Z",
+        "body": "Im wondering if you want to just include the additional AKV entries instead of replacing?\n",
+        "html_url": "https://github.com/manulife-ca/gb-claims-migration-control/pull/952#pullrequestreview-4115974626"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-migration-control",
+        "pr_number": 952,
+        "pr_title": "Updatingmcconnectionvals",
+        "state": "APPROVED",
+        "submitted_at": "2026-04-15T18:59:20Z",
+        "body": "APPROVED",
+        "html_url": "https://github.com/manulife-ca/gb-claims-migration-control/pull/952#pullrequestreview-4116125018"
+      },
+      {
+        "repository": "manulife-ca/gb-claims-migration-c2-ods",
+        "pr_number": 625,
+        "pr_title": "Update ods_reports_queries.py",
+        "state": "APPROVED",
+        "submitted_at": "2026-04-14T20:31:48Z",
+        "body": "APPROVED",
+        "html_url": "https://github.com/manulife-ca/gb-claims-migration-c2-ods/pull/625#pullrequestreview-4108959192"
+      }
+    ],
+    "repositories": [
+      "manulife-ca/gb-claims-migration-c2-ods",
+      "manulife-ca/gb-claims-provider-graph-api",
+      "manulife-ca/gb-claims-migration-control"
+    ],
+    "organizations": [
+      "manulife-ca",
+      "manulife-innersource"
+    ]
+  },
+  "analysis": {
+    "period_summary": {
+      "username": "peter-vanelli",
+      "period_days": 14,
+      "total_prs": 1,
+      "total_commits": 0,
+      "total_reviews": 7,
+      "total_issues": 0,
+      "active_repositories": 3,
+      "collaboration_repositories": 3
+    },
+    "activity_frequency": {
+      "prs_per_week": 0.5,
+      "commits_per_week": 0.0,
+      "reviews_per_week": 3.5
+    },
+    "impact_metrics": {
+      "total_lines_added": 1,
+      "total_lines_deleted": 1,
+      "total_files_changed": 1,
+      "average_pr_size": 1.0
+    },
+    "collaboration_insights": {
+      "substantial_reviews": 1,
+      "mentoring_reviews": 0,
+      "review_engagement_rate": 14.3
+    }
+  }
+}

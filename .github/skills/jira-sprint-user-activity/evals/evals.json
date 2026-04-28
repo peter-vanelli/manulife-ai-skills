@@ -1,0 +1,23 @@
+{
+  "skill_name": "jira-sprint-user-activity",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Hey, I need to prep for my 1-on-1 with Sarah next week. She's been working on Sprint 24.2 and I want to get a detailed view of her contributions. Can you generate a JIRA activity report for sarah.chen for Sprint 24.2? I want both the readable report and the data export - I need to review her work and also feed some metrics into our team dashboard.",
+      "expected_output": "Comprehensive dual-format output: (1) Markdown report showing Sarah's JIRA activity during Sprint 24.2 with enhanced analytics including story point velocity, cycle times, and collaboration metrics, (2) JSON data export with structured metrics for dashboard integration",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm doing my performance self-review and need to document my work from last quarter. Could you pull together my JIRA activity for 'Q1 2024 Sprint 5'? My username is john.smith@manulife.com. I want to highlight my technical contributions and show what I delivered, plus get the raw data for my manager.",
+      "expected_output": "Professional activity report for john.smith@manulife.com showing Q1 2024 Sprint 5 with enhanced velocity analytics, work distribution analysis, and quality metrics. Both markdown format for presentation and JSON format for data sharing.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Can you check what Alex has been working on in our current sprint? The sprint name is 'GB Claims Sprint 15' and his JIRA username is alex.wong. I'm the team lead and want to see if he needs any support, plus I need the data in both formats for our sprint review meeting.",
+      "expected_output": "Team lead-focused activity report for alex.wong in GB Claims Sprint 15 with advanced analytics highlighting work status, velocity trends, potential blockers, and collaboration patterns. Dual output format with markdown for discussion and JSON for sprint metrics.",
+      "files": []
+    }
+  ]
+}

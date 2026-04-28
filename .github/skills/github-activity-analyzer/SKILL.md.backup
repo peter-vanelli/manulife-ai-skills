@@ -1,0 +1,717 @@
+---
+name: github-activity-analyzer
+description: >
+  Analyze comprehensive GitHub activity for any user over a specified time period. 
+  Use this skill whenever users ask to "check GitHub activity", "analyze user contributions", 
+  "review recent work", "get activity summary", "track code reviews", or mention GitHub 
+  activity analysis with usernames and time periods. Handles performance reviews, 
+  team productivity analysis, and mentoring activity tracking.
+owner: Manulife Financial Corporation
+classification: Internal
+version: "1.1"
+pii_prohibited: true
+---
+
+# GitHub Activity Analyzer
+
+> **This skill is the property of Manulife Financial Corporation.**
+> **It is intended for internal use by authorized Manulife personnel only.**
+> **This skill must not process, store, or transmit personally identifiable information (PII).**
+
+Analyze comprehensive GitHub activity for any user over a configurable time period, generating detailed reports with metrics, timeline views, and insights for performance reviews and team collaboration analysis. Uses efficient GitHub Search API for fast cross-repository discovery and includes corporate network SSL handling.
+
+## Key Features
+
+- **Efficient Search API**: Uses GitHub's Search API instead of organization iteration for faster performance
+- **Corporate Network Support**: Handles SSL certificates and corporate proxy environments
+- **Cross-Repository Discovery**: Automatically discovers user activity across all accessible repositories
+- **Progress Reporting**: Real-time feedback during analysis with clear progress indicators
+- **Comprehensive Metrics**: Pull requests, commits, issues, reviews, and collaboration patterns
+
+## When to Use
+
+This skill should be triggered when users want to:
+- **Analyze user contributions**: "Check GitHub activity for peter-vanelli over the past 2 weeks"
+- **Performance reviews**: "Get activity summary for username for the last 30 days"
+- **Team productivity tracking**: "Analyze recent work by developer-name"
+- **Code review participation**: "Show review activity for username in the past week"
+- **Mentoring assessment**: "Track mentoring activity for senior-developer over 90 days"
+- **Cross-team collaboration**: "Analyze collaboration patterns for username"
+- **General activity queries**: Any mention of GitHub activity, user contributions, or work tracking with time periods
+
+## Core Functionality
+
+### Input Parameters
+- **Username**: GitHub username (format: just the username, e.g., "peter-vanelli")
+- **Time Period**: Number of days to analyze (default: 14 days if not specified)
+- **Optional**: Specific repositories or additional filters
+
+### Output Format
+Generate a comprehensive activity report including:
+
+1. **Executive Summary** with key metrics
+2. **Timeline View** showing chronological activity
+3. **Repository Breakdown** grouped by project
+4. **Collaboration Insights** and mentoring patterns
+5. **Quality & Impact Metrics**
+
+## Prerequisites
+
+**Required API Access:**
+- GitHub API token with appropriate repository access permissions
+- Access to target organization repositories (manulife-ca, manulife-innersource)
+
+**Environment Setup:**
+```bash
+export GITHUB_TOKEN="your-github-token"
+export GITHUB_ORG="manulife-ca,manulife-innersource"  # Default organizations
+```
+
+If tokens are not configured, the skill will prompt the user for them.
+
+## Implementation Workflow
+
+### Step 1: Parse and Validate Input
+
+```python
+import re
+import datetime
+from dateutil import parser as date_parser
+
+def parse_user_request(user_input):
+    """
+    Extract username and time period from user request.
+    """
+    # Extract username (GitHub username format validation)
+    username_pattern = r'\b([a-zA-Z0-9][a-zA-Z0-9_-]{0,38})\b'
+    username_matches = re.findall(username_pattern, user_input.lower())
+    
+    # Extract time period (days, weeks, months)
+    time_patterns = [
+        r'(\d+)\s*days?',
+        r'(\d+)\s*weeks?',  # Convert to days
+        r'(\d+)\s*months?', # Convert to days
+        r'past\s+(\d+)\s*days?',
+        r'last\s+(\d+)\s*weeks?',
+    ]
+    
+    days = 14  # Default
+    for pattern in time_patterns:
+        match = re.search(pattern, user_input.lower())
+        if match:
+            num = int(match.group(1))
+            if 'week' in pattern:
+                days = num * 7
+            elif 'month' in pattern:
+                days = num * 30
+            else:
+                days = num
+            break
+    
+    # Validate inputs
+    if not username_matches:
+        raise ValueError("Please provide a valid GitHub username")
+    
+    username = username_matches[0]  # Take first match
+    
+    return {
+        'username': username,
+        'days': days,
+## Implementation Workflow
+
+### Step 1: Parse and Validate Input
+
+Parse the user request to extract GitHub username and time period:
+
+```python
+import re
+from datetime import datetime, timedelta
+
+def parse_user_request(user_input):
+    """
+    Extract username and time period from user request.
+    """
+    # Extract GitHub username (validate format)
+    username_pattern = r'\b([a-zA-Z0-9][a-zA-Z0-9_-]{0,38})\b'
+    username_matches = re.findall(username_pattern, user_input)
+    
+    # Extract time period (days, weeks, months)
+    time_patterns = [
+        r'(\d+)\s*days?',
+        r'(\d+)\s*weeks?',  # Convert to days
+        r'(\d+)\s*months?', # Convert to days
+        r'past\s+(\d+)\s*days?',
+        r'last\s+(\d+)\s*weeks?',
+    ]
+    
+    days = 14  # Default
+    for pattern in time_patterns:
+        match = re.search(pattern, user_input.lower())
+        if match:
+            num = int(match.group(1))
+            if 'week' in pattern:
+                days = num * 7
+            elif 'month' in pattern:
+                days = num * 30
+            else:
+                days = num
+            break
+    
+    # Validate inputs
+    if not username_matches:
+        raise ValueError("Please provide a valid GitHub username")
+    
+    return {
+        'username': username_matches[0],
+        'days': days,
+        'since_date': (datetime.now() - timedelta(days=days)).isoformat()
+    }
+```
+
+### Step 2: Execute Analysis Using Bundled Script
+
+Use the bundled `github_activity_analysis.py` script to perform the analysis:
+
+```python
+# Import the bundled analysis script
+from .github_activity_analysis import run_analysis
+
+def execute_github_analysis(username, days=14):
+    """
+    Execute GitHub activity analysis using the bundled implementation.
+    """
+    # Run analysis and generate outputs
+    report, analysis = run_analysis(username, days, output_dir="./outputs")
+    
+    if not report:
+        return "❌ Failed to analyze GitHub activity. Please check credentials and username."
+    
+    # Return formatted results
+    return f"""
+## GitHub Activity Analysis Complete ✅
+
+I've successfully analyzed GitHub activity for **{username}** over the past {days} days.
+
+### 📊 Key Insights for Discussion
+
+**🎯 Activity Summary:**
+- **Pull Requests**: {analysis['period_summary']['total_prs']} created
+- **Code Reviews**: {analysis['period_summary']['total_reviews']} completed  
+- **Commits**: {analysis['period_summary']['total_commits']} authored
+- **Active Repositories**: {analysis['period_summary']['active_repositories']}
+
+**📈 Collaboration Patterns:**
+- **Review Frequency**: {analysis['activity_frequency']['reviews_per_week']} reviews/week
+- **Development Velocity**: {analysis['activity_frequency']['prs_per_week']} PRs/week
+- **Cross-Team Work**: {analysis['period_summary']['collaboration_repositories']} repositories
+
+**💡 Discussion Topics:**
+- Code review participation and quality feedback
+- Cross-repository collaboration patterns  
+- Development velocity and contribution balance
+- Mentoring activity through code reviews
+
+### 📁 Generated Files
+
+The complete analysis has been saved to:
+- **Detailed Report**: `{username}_github_activity_report_[date].md`
+- **Raw Data**: `{username}_github_activity_[date].json`
+
+This data provides an excellent foundation for performance reviews, 1-on-1 discussions, and team collaboration analysis.
+    """
+```
+
+### Step 3: Handle Credential Management
+
+Ensure proper GitHub API token management:
+
+```python
+import os
+
+def validate_github_credentials():
+    """
+    Validate GitHub API access and prompt for credentials if needed.
+    """
+    github_token = os.environ.get('GITHUB_TOKEN')
+    
+    if not github_token:
+        # Use vscode_askQuestions to securely collect token
+        questions = [{
+            "header": "github_token",
+            "question": "Please provide your GitHub personal access token",
+            "message": "Token should have 'repo' and 'read:user' permissions for analyzing activity"
+        }]
+        
+        # Set token in environment for this session
+        answers = ask_questions(questions)
+        os.environ['GITHUB_TOKEN'] = answers['github_token']['freeText']
+    
+    return True
+```
+    
+    print(f'Analyzing GitHub activity for {username} over past {days} days...')
+    print(f'Period: {since_date[:10]} to {datetime.now().strftime("%Y-%m-%d")}')
+    print('=' * 60)
+    
+    activity_data = {
+        'username': username,
+        'period_days': days,
+        'since_date': since_date,
+        'pull_requests': [],
+        'commits': [],
+        'issues': [],
+        'reviews': [],
+        'repositories': set()
+    }
+    
+    # 1. Search for pull requests authored by user (much more efficient than org iteration)
+    print("🔍 Searching for pull requests...")
+    search_url = 'https://api.github.com/search/issues'
+    prs_query = f'author:{username} type:pr created:>={since_date[:10]}'
+    
+    pr_response = requests.get(search_url, headers=headers, params={'q': prs_query, 'per_page': 100}, verify=False)
+    
+    if pr_response.status_code == 200:
+        pr_data = pr_response.json()
+        print(f"  Found {pr_data.get('total_count', 0)} pull requests")
+        
+        for pr in pr_data.get('items', []):
+            repo_name = pr['repository_url'].split('/')[-2] + '/' + pr['repository_url'].split('/')[-1]
+            activity_data['repositories'].add(repo_name)
+            
+            # Get detailed PR information
+            pr_url = pr['pull_request']['url']
+            pr_details = requests.get(pr_url, headers=headers, verify=False)
+            if pr_details.status_code == 200:
+                pr_info = pr_details.json()
+                activity_data['pull_requests'].append({
+                    'repository': repo_name,
+                    'number': pr['number'],
+                    'title': pr['title'],
+                    'state': pr['state'],
+                    'created_at': pr['created_at'],
+                    'updated_at': pr['updated_at'],
+                    'merged_at': pr_info.get('merged_at'),
+                    'additions': pr_info.get('additions', 0),
+                    'deletions': pr_info.get('deletions', 0),
+                    'changed_files': pr_info.get('changed_files', 0),
+                    'review_comments': pr_info.get('review_comments', 0),
+                    'html_url': pr['html_url']
+                })
+    else:
+        print(f"  Error searching PRs: {pr_response.status_code}")
+    
+    # 2. Search for issues created by user
+    print("🔍 Searching for issues...")
+    issues_query = f'author:{username} type:issue created:>={since_date[:10]}'
+    
+    issues_response = requests.get(search_url, headers=headers, params={'q': issues_query, 'per_page': 100}, verify=False)
+    
+    if issues_response.status_code == 200:
+        issues_data = issues_response.json()
+        print(f"  Found {issues_data.get('total_count', 0)} issues")
+        
+        for issue in issues_data.get('items', []):
+            repo_name = issue['repository_url'].split('/')[-2] + '/' + issue['repository_url'].split('/')[-1]
+            activity_data['repositories'].add(repo_name)
+            
+            activity_data['issues'].append({
+                'repository': repo_name,
+                'number': issue['number'],
+                'title': issue['title'],
+                'state': issue['state'],
+                'created_at': issue['created_at'],
+                'html_url': issue['html_url']
+            })
+    
+    # 3. Get user's recent commits from events API  
+    print("🔍 Searching for commits...")
+    events_response = requests.get(f'https://api.github.com/users/{username}/events', 
+                                 headers=headers, params={'per_page': 100}, verify=False)
+    
+    if events_response.status_code == 200:
+        events = events_response.json()
+        commit_count = 0
+        
+        for event in events:
+            if (event['type'] == 'PushEvent' and 
+                event['created_at'] >= since_date):
+                repo_name = event['repo']['name']
+                activity_data['repositories'].add(repo_name)
+                
+                for commit in event.get('payload', {}).get('commits', []):
+                    commit_count += 1
+                    activity_data['commits'].append({
+                        'repository': repo_name,
+                        'sha': commit['sha'][:8],
+                        'message': commit['message'],
+                        'date': event['created_at'],
+                        'html_url': f"https://github.com/{repo_name}/commit/{commit['sha']}"
+                    })
+        
+        print(f"  Found {commit_count} commits")
+    
+    # 4. Search for reviews (much more efficient than repo iteration)
+    print("🔍 Searching for code reviews...")
+    reviews_query = f'reviewed-by:{username} type:pr updated:>={since_date[:10]}'
+    
+    reviews_response = requests.get(search_url, headers=headers, params={'q': reviews_query, 'per_page': 100}, verify=False)
+    
+    if reviews_response.status_code == 200:
+        reviews_data = reviews_response.json()
+        print(f"  Found {reviews_data.get('total_count', 0)} PRs with reviews")
+        
+        for pr in reviews_data.get('items', []):
+            repo_name = pr['repository_url'].split('/')[-2] + '/' + pr['repository_url'].split('/')[-1]
+            activity_data['repositories'].add(repo_name)
+            
+            # Get review details
+            reviews_url = pr['pull_request']['url'].replace('/pulls/', '/pulls/').replace('/pull/', '/pulls/') + '/reviews'
+            pr_reviews = requests.get(reviews_url, headers=headers, verify=False)
+            
+            if pr_reviews.status_code == 200:
+                for review in pr_reviews.json():
+                    if (review['user'] and 
+                        review['user']['login'] == username and 
+                        review['submitted_at'] and
+                        review['submitted_at'] >= since_date):
+                        
+                        activity_data['reviews'].append({
+                            'repository': repo_name,
+                            'pr_number': pr['number'],
+                            'pr_title': pr['title'],
+                            'state': review['state'],
+                            'submitted_at': review['submitted_at'],
+                            'body': review['body'] or '',
+                            'html_url': review['html_url']
+                        })
+    
+    # Convert set to list for JSON serialization
+    activity_data['repositories'] = list(activity_data['repositories'])
+    
+    return activity_data
+```
+
+### Step 3: Activity Analysis and Metrics
+
+```python
+def analyze_activity(activity_data):
+    """
+    Generate comprehensive analysis and metrics from GitHub activity data.
+    """
+    username = activity_data['username']
+    days = activity_data['period_days']
+    
+    # Basic metrics
+    total_prs = len(activity_data['pull_requests'])
+    total_commits = len(activity_data['commits'])
+    total_reviews = len(activity_data['reviews'])
+    total_issues = len(activity_data['issues'])
+    active_repos = len(activity_data['repositories'])
+    
+    # Calculate activity frequency
+    prs_per_week = (total_prs / days) * 7
+    commits_per_week = (total_commits / days) * 7
+    reviews_per_week = (total_reviews / days) * 7
+    
+    # Analyze PR impact
+    total_lines_added = sum(pr.get('additions', 0) for pr in activity_data['pull_requests'])
+    total_lines_deleted = sum(pr.get('deletions', 0) for pr in activity_data['pull_requests'])
+    total_files_changed = sum(pr.get('changed_files', 0) for pr in activity_data['pull_requests'])
+    
+    # Analyze review quality (check for substantial review comments)
+    substantial_reviews = [r for r in activity_data['reviews'] 
+                          if len(r.get('body', '')) > 50]  # Reviews with meaningful comments
+    
+    # Cross-team collaboration (different repositories)
+    collaboration_repos = len(set(pr['repository'] for pr in activity_data['pull_requests']) |
+                              set(r['repository'] for r in activity_data['reviews']))
+    
+    # Mentoring indicators (reviews with learning/guidance language)
+    mentoring_keywords = ['consider', 'suggest', 'recommend', 'tip', 'best practice', 
+                         'alternative', 'might want', 'could improve']
+    mentoring_reviews = []
+    for review in activity_data['reviews']:
+        body = review.get('body', '').lower()
+        if any(keyword in body for keyword in mentoring_keywords):
+            mentoring_reviews.append(review)
+    
+    return {
+        'period_summary': {
+            'username': username,
+            'period_days': days,
+            'total_prs': total_prs,
+            'total_commits': total_commits,
+            'total_reviews': total_reviews,
+            'total_issues': total_issues,
+            'active_repositories': active_repos,
+            'collaboration_repositories': collaboration_repos
+        },
+        'activity_frequency': {
+            'prs_per_week': round(prs_per_week, 1),
+            'commits_per_week': round(commits_per_week, 1),
+            'reviews_per_week': round(reviews_per_week, 1)
+        },
+        'impact_metrics': {
+            'total_lines_added': total_lines_added,
+            'total_lines_deleted': total_lines_deleted,
+            'total_files_changed': total_files_changed,
+            'average_pr_size': round(total_lines_added / max(total_prs, 1), 1)
+        },
+        'collaboration_insights': {
+            'substantial_reviews': len(substantial_reviews),
+            'mentoring_reviews': len(mentoring_reviews),
+            'review_engagement_rate': round(len(substantial_reviews) / max(total_reviews, 1) * 100, 1)
+        }
+    }
+```
+
+### Step 4: Generate Comprehensive Report
+
+```python
+def generate_activity_report(activity_data, analysis):
+    """
+    Generate a comprehensive GitHub activity report.
+    """
+    username = activity_data['username']
+    days = activity_data['period_days']
+    summary = analysis['period_summary']
+    frequency = analysis['activity_frequency'] 
+    impact = analysis['impact_metrics']
+    collaboration = analysis['collaboration_insights']
+    
+    report = f"""
+# GitHub Activity Report: {username}
+**Analysis Period:** {days} days ({activity_data['since_date'][:10]} to present)  
+**Organizations:** {', '.join(activity_data['organizations'])}
+
+## Executive Summary
+
+### Key Metrics
+- **Pull Requests**: {summary['total_prs']} created
+- **Commits**: {summary['total_commits']} authored  
+- **Code Reviews**: {summary['total_reviews']} submitted
+- **Issues**: {summary['total_issues']} created
+- **Active Repositories**: {summary['active_repositories']}
+- **Collaboration Scope**: {summary['collaboration_repositories']} repositories
+
+### Activity Frequency
+- **PRs per week**: {frequency['prs_per_week']}
+- **Commits per week**: {frequency['commits_per_week']}
+- **Reviews per week**: {frequency['reviews_per_week']}
+
+### Impact & Quality
+- **Lines of code added**: {impact['total_lines_added']:,}
+- **Lines of code deleted**: {impact['total_lines_deleted']:,}
+- **Files changed**: {impact['total_files_changed']}
+- **Average PR size**: {impact['average_pr_size']} lines
+- **Substantial reviews**: {collaboration['substantial_reviews']} ({collaboration['review_engagement_rate']}% of reviews)
+- **Mentoring reviews**: {collaboration['mentoring_reviews']}
+
+## Timeline View
+
+### Recent Pull Requests
+"""
+    
+    # Add PR timeline
+    prs_by_date = sorted(activity_data['pull_requests'], key=lambda x: x['created_at'], reverse=True)
+    for pr in prs_by_date[:10]:  # Show latest 10
+        created_date = pr['created_at'][:10]
+        status_icon = "🟢" if pr['state'] == 'open' else "✅" if pr['merged_at'] else "❌"
+        report += f"""
+**{created_date}** {status_icon} [{pr['repository']}](#{pr['number']}) - {pr['title']}
+- **Impact**: +{pr['additions']} -{pr['deletions']} lines across {pr['changed_files']} files
+- **Reviews**: {pr['review_comments']} comments
+"""
+
+    report += """
+### Recent Code Reviews
+"""
+    
+    # Add review timeline
+    reviews_by_date = sorted(activity_data['reviews'], key=lambda x: x['submitted_at'], reverse=True)
+    for review in reviews_by_date[:10]:  # Show latest 10
+        review_date = review['submitted_at'][:10]
+        state_icon = "✅" if review['state'] == 'APPROVED' else "🔄" if review['state'] == 'CHANGES_REQUESTED' else "💭"
+        report += f"""
+**{review_date}** {state_icon} [{review['repository']}](#{review['pr_number']}) - {review['pr_title']}
+- **Review Type**: {review['state']}
+- **Comment Length**: {len(review['body'])} characters
+"""
+
+    report += """
+## Repository Breakdown
+
+### Activity by Repository
+"""
+    
+    # Group activity by repository
+    repo_activity = {}
+    for pr in activity_data['pull_requests']:
+        repo = pr['repository']
+        if repo not in repo_activity:
+            repo_activity[repo] = {'prs': 0, 'reviews': 0, 'commits': 0}
+        repo_activity[repo]['prs'] += 1
+    
+    for review in activity_data['reviews']:
+        repo = review['repository']
+        if repo not in repo_activity:
+            repo_activity[repo] = {'prs': 0, 'reviews': 0, 'commits': 0}
+        repo_activity[repo]['reviews'] += 1
+    
+    for commit in activity_data['commits']:
+        repo = commit['repository']
+        if repo not in repo_activity:
+            repo_activity[repo] = {'prs': 0, 'reviews': 0, 'commits': 0}
+        repo_activity[repo]['commits'] += 1
+    
+    for repo, activity in sorted(repo_activity.items(), key=lambda x: sum(x[1].values()), reverse=True):
+        total_activity = sum(activity.values())
+        report += f"""
+**{repo}**
+- Pull Requests: {activity['prs']}
+- Code Reviews: {activity['reviews']}  
+- Commits: {activity['commits']}
+- **Total Activity**: {total_activity}
+"""
+
+    report += """
+## Collaboration Insights
+
+### Code Review Engagement
+"""
+    
+    if collaboration['substantial_reviews'] > 0:
+        report += f"""
+- Provided {collaboration['substantial_reviews']} substantial reviews with detailed feedback
+- Review engagement rate: {collaboration['review_engagement_rate']}%
+- Mentoring activity: {collaboration['mentoring_reviews']} reviews with guidance/learning focus
+"""
+    else:
+        report += "- Limited detailed review activity in this period"
+    
+    report += """
+### Cross-Team Collaboration
+"""
+    
+    if summary['collaboration_repositories'] > 1:
+        report += f"""
+- Active across {summary['collaboration_repositories']} different repositories
+- Demonstrates cross-team collaboration and broad system knowledge
+"""
+    else:
+        report += "- Focused primarily on single repository/team"
+    
+    report += """
+## Recommendations
+
+### Strengths
+"""
+    
+    strengths = []
+    if frequency['prs_per_week'] > 1:
+        strengths.append("- **High Development Velocity**: Consistent PR creation rate")
+    if collaboration['review_engagement_rate'] > 70:
+        strengths.append("- **Quality Code Reviews**: High rate of substantial feedback")
+    if collaboration['mentoring_reviews'] > 0:
+        strengths.append("- **Mentoring Activity**: Provides guidance and learning opportunities")
+    if summary['collaboration_repositories'] > 2:
+        strengths.append("- **Cross-Team Collaboration**: Works effectively across multiple repositories")
+    
+    if strengths:
+        report += "\n".join(strengths)
+    else:
+        report += "- Focus area for growth: Consider increasing development activity or review participation"
+    
+    report += """
+### Development Opportunities
+"""
+    
+    opportunities = []
+    if frequency['reviews_per_week'] < 1:
+        opportunities.append("- **Increase Code Review Participation**: Consider reviewing more PRs to support team")
+    if collaboration['review_engagement_rate'] < 50:
+        opportunities.append("- **Enhance Review Quality**: Provide more detailed feedback in reviews")
+    if summary['collaboration_repositories'] == 1:
+        opportunities.append("- **Cross-Team Engagement**: Explore opportunities in other repositories/teams")
+    
+    if opportunities:
+        report += "\n".join(opportunities)
+    else:
+        report += "- Excellent performance across all metrics"
+    
+    return report
+```
+
+## Security Considerations
+
+### Input Validation
+- **GitHub Username Validation**: Enforce valid GitHub username format (alphanumeric, hyphens, underscores, 1-39 characters)
+- **Time Period Limits**: Restrict analysis to reasonable time periods (max 365 days) to prevent API abuse
+- **Organization Scope**: Only analyze repositories within specified Manulife organizations
+
+### Credential Management  
+- **Environment Variables Only**: Never hardcode GitHub tokens in generated code or outputs
+- **Token Scope Validation**: Ensure tokens have only the minimum required permissions (read access to repositories)
+- **Error Handling**: Handle authentication failures gracefully without exposing token details
+
+### Data Handling
+- **No PII Processing**: The skill only analyzes GitHub activity metadata - no personal identifiable information
+- **Repository Access**: Only attempt to access repositories the token has permissions for
+- **Rate Limiting**: Implement GitHub API rate limiting to avoid service disruption
+
+### Generated Code Safety
+```python
+# SAFE: Using environment variables
+github_token = os.environ.get('GITHUB_TOKEN')
+
+# SAFE: Input validation 
+if not re.match(r'^[a-zA-Z0-9][a-zA-Z0-9_-]{0,38}$', username):
+    raise ValueError("Invalid GitHub username format")
+
+# SAFE: Bounded time periods
+if days > 365:
+    raise ValueError("Analysis period cannot exceed 365 days")
+```
+
+## Error Handling
+
+### Common Scenarios
+- **User not found**: Provide clear message if GitHub username doesn't exist
+- **No activity**: Generate report noting minimal activity with suggestions  
+- **API rate limits**: Implement exponential backoff and inform user of delays
+- **Private repository access**: Handle gracefully and note inaccessible repositories
+- **Token issues**: Provide clear instructions for token setup
+
+### Graceful Degradation
+- If some repositories are inaccessible, analyze available ones and note limitations
+- If API limits are hit, provide partial analysis with timestamp for completion
+- If user has no activity, provide template for activity expectations
+
+## Usage Examples
+
+**Example 1: Basic Activity Analysis**
+```
+User: "Analyze GitHub activity for peter-vanelli over the past 2 weeks"
+```
+
+**Example 2: Extended Period Review**
+```
+User: "Get comprehensive activity report for john-doe for the last 30 days"  
+```
+
+**Example 3: Performance Review Context**
+```
+User: "I need to review sarah-smith's contributions for her quarterly review - show me 3 months of GitHub activity"
+```
+
+**Example 4: Team Collaboration Analysis**
+```
+User: "Check code review participation for alex-jones in the past month"
+```
+
+The skill automatically:
+1. Extracts username and time period from natural language  
+2. Queries GitHub API across Manulife organizations
+3. Generates comprehensive activity analysis
+4. Provides actionable insights and recommendations

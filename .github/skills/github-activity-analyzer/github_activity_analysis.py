@@ -82,7 +82,7 @@ def get_github_activity(username, days=14):
         return None
     
     headers = {
-        'Authorization': f'Bearer {github_token}',
+        'Authorization': f'token {github_token}',
         'Accept': 'application/vnd.github.v3+json',
         'User-Agent': 'Manulife-GitHub-Activity-Analyzer'
     }

@@ -2,7 +2,7 @@
   "activity_data": {
     "username": "Rutvikp",
     "period_days": 14,
-    "since_date": "2026-04-14T16:04:29.070488",
+    "since_date": "2026-04-14T21:51:41.337909",
     "pull_requests": [
       {
         "repository": "manulife-ca/gb-claims-provider-graph-api",
@@ -226,10 +226,10 @@
       }
     ],
     "repositories": [
-      "manulife-ca/gbclaims-k8s-keyvault",
+      "manulife-ca/gbclaims-k8s-infrastructure-non-prod",
       "manulife-ca/gb-claims-migration-control",
-      "manulife-ca/gb-claims-provider-graph-api",
-      "manulife-ca/gbclaims-k8s-infrastructure-non-prod"
+      "manulife-ca/gbclaims-k8s-keyvault",
+      "manulife-ca/gb-claims-provider-graph-api"
     ],
     "organizations": [
       "manulife-ca",
